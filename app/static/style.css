@@ -1,0 +1,136 @@
+
+body {
+    font-family: 'Segoe UI', Arial, sans-serif;
+    background: linear-gradient(120deg, #e0f2fe 0%, #e1d7f6 100%);
+    min-height: 100vh;
+    margin: 0;
+    padding: 0;
+}
+
+.container {
+    max-width: 900px;
+    margin: 48px auto;
+    background: rgba(255,255,255,0.95);
+    border-radius: 18px;
+    box-shadow: 0 8px 32px rgba(80,80,160,0.10);
+    padding: 48px 40px;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 32px;
+}
+
+.left-panel {
+    flex: 1 1 350px;
+    min-width: 320px;
+}
+.right-panel {
+    flex: 1 1 350px;
+    min-width: 320px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
+
+h1 {
+    font-size: 2.8rem;
+    font-weight: 700;
+    color: #2a4d8f;
+    margin-bottom: 16px;
+}
+
+.subtitle {
+    font-size: 1.2rem;
+    color: #4b5563;
+    margin-bottom: 32px;
+}
+
+.upload-card {
+    border: 2px dashed #a5b4fc;
+    border-radius: 12px;
+    padding: 32px 24px;
+    background: #f8fafc;
+    text-align: center;
+    margin-bottom: 24px;
+}
+
+.upload-card input[type="file"] {
+    display: block;
+    margin: 16px auto 8px auto;
+}
+
+.upload-btn {
+    background: #22c55e;
+    color: #fff;
+    border: none;
+    padding: 14px 32px;
+    border-radius: 8px;
+    font-size: 1.1rem;
+    font-weight: 600;
+    cursor: pointer;
+    box-shadow: 0 2px 8px rgba(34,197,94,0.08);
+    transition: background 0.2s;
+    margin-top: 12px;
+}
+.upload-btn:hover {
+    background: #16a34a;
+}
+
+.privacy {
+    font-size: 0.95rem;
+    color: #64748b;
+    margin-top: 8px;
+}
+
+.result {
+    margin-top: 24px;
+    background: #f7f9fc;
+    border-radius: 12px;
+    padding: 32px 24px;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.04);
+    width: 100%;
+}
+
+.score {
+    font-size: 2.2rem;
+    font-weight: 700;
+    color: #22c55e;
+    margin-bottom: 8px;
+}
+
+.score-bar {
+    width: 100%;
+    height: 18px;
+    background: #e0e7ff;
+    border-radius: 9px;
+    margin-bottom: 16px;
+    position: relative;
+}
+.score-bar-fill {
+    height: 100%;
+    background: linear-gradient(90deg, #22c55e 0%, #38bdf8 100%);
+    border-radius: 9px;
+    position: absolute;
+    left: 0;
+    top: 0;
+}
+
+h2, h3 {
+    color: #2a4d8f;
+    margin-top: 24px;
+}
+
+ul {
+    margin: 0 0 16px 24px;
+    color: #374151;
+    font-size: 1.05rem;
+}
+
+@media (max-width: 900px) {
+    .container {
+        flex-direction: column;
+        padding: 32px 8px;
+    }
+    .left-panel, .right-panel {
+        min-width: 0;
+    }
+}

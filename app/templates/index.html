@@ -1,0 +1,26 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Resume Analyzer</title>
+    <link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+    <div class="container" style="max-width:700px;">
+        <span style="color:#6c63ff;font-weight:600;letter-spacing:1px;font-size:1rem;">RESUME CHECKER</span>
+        <h1>Is your resume good enough?</h1>
+        <div class="subtitle">A free and fast AI resume checker doing crucial checks to ensure your resume is ready to perform and get you interview callbacks.</div>
+        <form method="post" enctype="multipart/form-data">
+            <div class="upload-card" style="margin-bottom:0;">
+                <div>Drop your resume here or choose a file.<br>PDF only. Max 2MB file size.</div>
+                <input type="file" name="resume" id="resume" required>
+                <textarea name="job_desc" id="job_desc" rows="8" placeholder="Paste job description here..." required></textarea>
+            </div>
+            <button type="submit" class="upload-btn" style="display:block;width:100%;margin:32px 0 0 0;">Check Score</button>
+            <div class="privacy" style="text-align:center;margin-top:8px;"><span style="font-size:1.2em;vertical-align:middle;">&#128274;</span> Privacy guaranteed</div>
+        </form>
+    </div>
+    <script src="/static/script.js"></script>
+</body>
+</html>

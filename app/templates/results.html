@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Resume Scan Results</title>
+    <link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+    <div class="container dashboard">
+        <div class="score-section">
+            <h2>Match Rate</h2>
+                        <div class="score-circle">
+                                <svg viewBox="0 0 120 120" class="circle-chart" width="120" height="120">
+                                    <circle cx="60" cy="60" r="54" fill="#f4f8fb" stroke="#e5e7eb" stroke-width="8"/>
+                                    <circle cx="60" cy="60" r="54" fill="none" stroke="#22c55e" stroke-width="8" stroke-dasharray="339.292" stroke-dashoffset="{{ 339.292 - (result.similarity|float / 100 * 339.292) }}" style="transition:stroke-dashoffset 1s;"/>
+                                    <text x="60" y="68" text-anchor="middle" font-size="2.5em" fill="#374151" font-weight="bold">{{ result.similarity }}<tspan font-size="1em">%</tspan></text>
+                                </svg>
+                        </div>
+            <button onclick="window.location.href='/'" class="upload-btn">Upload &amp; Rescan</button>
+        </div>
+        <div class="feedback-section">
+            <h2>Searchability <span class="important">IMPORTANT</span></h2>
+            <div class="tip">Tip: Fix the red Xs to ensure your resume is easily searchable by recruiters and parsed correctly by the ATS.</div>
+            <div class="ats-tips">
+                <div><strong>ATS Tip</strong> {% if result.ats_tip %}<span class="cross">&#10060;</span> {{ result.ats_tip }}{% else %}<span class="check">&#9989;</span> Good!{% endif %}</div>
+                <div><strong>Contact Information</strong> {% if result.contact_tip %}<span class="cross">&#10060;</span> {{ result.contact_tip }}{% else %}<span class="check">&#9989;</span> Good!{% endif %}</div>
+                <div><strong>Summary</strong> {% if result.summary_tip %}<span class="cross">&#10060;</span> {{ result.summary_tip }}{% else %}<span class="check">&#9989;</span> Good!{% endif %}</div>
+            </div>
+            <h3>Suggestions</h3>
+            <ul>
+                {% for suggestion in result.suggestions %}
+                <li>{{ suggestion }}</li>
+                {% endfor %}
+            </ul>
+            <h3>Skills to Improve</h3>
+            <ul>
+                {% for skill in result.skills_to_improve %}
+                <li>{{ skill }}</li>
+                {% endfor %}
+            </ul>
+        </div>
+    </div>
+    <script src="/static/script.js"></script>
+</body>
+</html>
